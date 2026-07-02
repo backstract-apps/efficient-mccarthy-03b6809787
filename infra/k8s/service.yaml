@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: efficient-mccarthy-03b6809787-srv
+  namespace: apps-prod
+spec:
+  selector:
+    app: efficient-mccarthy-03b6809787
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

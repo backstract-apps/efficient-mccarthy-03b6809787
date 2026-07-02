@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: efficient-mccarthy-03b6809787-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-west-2-backstractelb-74a225-coll-4b3ad9ebba274ad7a2fec387ca28ee0b/ # e.g. /infallible-naveen-... efficient-mccarthy-03b6809787/
+  scaleTargetRef:
+    name: efficient-mccarthy-03b6809787-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: efficient-mccarthy-03b6809787-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
